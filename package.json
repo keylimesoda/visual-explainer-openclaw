@@ -1,17 +1,10 @@
 {
   "name": "visual-explainer",
-  "version": "0.4.3",
+  "version": "0.5.1",
   "description": "Agent skill that generates beautiful HTML pages for diagrams, diff reviews, plan reviews, and data tables",
   "keywords": [
-    "pi-package"
+    "claude-code-plugin",
+    "agent-skill"
   ],
-  "license": "MIT",
-  "pi": {
-    "skills": [
-      "./"
-    ],
-    "prompts": [
-      "./prompts"
-    ]
-  }
+  "license": "MIT"
 }

@@ -2,7 +2,7 @@
 
 CSS patterns, JS engine, slide type layouts, transitions, navigation chrome, and curated presets for self-contained HTML slide presentations. All slides are viewport-fit (100dvh), single-file, same philosophy as scrollable pages.
 
-**When to use slides:** Only when the user explicitly requests them — `/generate-slides`, `--slides` flag on an existing prompt, or natural language like "as a slide deck." Never auto-select slide format.
+**When to use slides:** Only when the user explicitly requests them — `generate-slides` prompt, `--slides` flag on an existing prompt, or natural language like "as a slide deck." Never auto-select slide format.
 
 **Before generating**, also read `./css-patterns.md` for shared patterns (Mermaid zoom controls, overflow protection, depth tiers, status badges) and `./libraries.md` for Mermaid theming, Chart.js, and font pairings. Those patterns apply to slides too — this file adds slide-specific patterns on top.
 
@@ -641,6 +641,7 @@ Full-viewport Mermaid diagram. Max 8–10 nodes (presentation scale — fewer, l
       <button onclick="zoomDiagram(this,1.2)" title="Zoom in">+</button>
       <button onclick="zoomDiagram(this,0.8)" title="Zoom out">&minus;</button>
       <button onclick="resetZoom(this)" title="Reset">&#8634;</button>
+      <button onclick="openDiagramFullscreen(this)" title="Open full size in new tab">&#x26F6;</button>
     </div>
     <pre class="mermaid">
       graph TD
@@ -649,6 +650,8 @@ Full-viewport Mermaid diagram. Max 8–10 nodes (presentation scale — fewer, l
   </div>
 </section>
 ```
+
+**Click to expand.** Clicking anywhere on the diagram (without dragging) opens it full-size in a new browser tab. The expand button (⛶) provides the same functionality for discoverability.
 
 ```css
 .slide--diagram {

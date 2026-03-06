@@ -1,102 +1,64 @@
-<p>
-  <img src="banner.png" alt="visual-explainer" width="1100">
-</p>
+# Visual Explainer for OpenClaw
 
-# visual-explainer
+OpenClaw skill adaptation of [nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer).
 
-**An agent skill that turns complex terminal output into styled HTML pages you actually want to read.**
+Generate beautiful, self-contained HTML pages that visually explain systems, code changes, plans, and data tables instead of ASCII art. Includes interactive Mermaid diagrams, responsive CSS layouts, and magazine-quality slide deck generation.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+## Credit
 
-Ask your agent to explain a system architecture, review a diff, or compare requirements against a plan. Instead of ASCII art and box-drawing tables, it generates a self-contained HTML page and opens it in your browser.
+This is an OpenClaw adaptation of the excellent [visual-explainer](https://github.com/nicobailon/visual-explainer) tool by [@nicobailon](https://github.com/nicobailon). The original tool supports Claude Code, Pi, and OpenAI Codex. This version adapts it for OpenClaw's tool system and workspace conventions.
 
-```
-> draw a diagram of our authentication flow
-> /diff-review
-> /plan-review ~/docs/refactor-plan.md
-```
+**Original repository:** https://github.com/nicobailon/visual-explainer  
+**Original author:** nicobailon  
+**Adaptation by:** Tommy (tommy-openclaw)
 
-https://github.com/user-attachments/assets/55ebc81b-8732-40f6-a4b1-7c3781aa96ec
+All core functionality (HTML generation, Mermaid diagrams, CSS patterns, slide deck engine) comes from the original work. This adaptation adds OpenClaw-specific integration (skill.json, workspace paths, exec tool patterns).
 
-## Why
+## What's Different in This Adaptation
 
-Every coding agent defaults to ASCII art when you ask for a diagram. Box-drawing characters, monospace alignment hacks, text arrows. It works for trivial cases, but anything beyond a 3-box flowchart turns into an unreadable mess.
+- **OpenClaw skill structure** (`skill.json`, compatible with ClawHub)
+- **Workspace integration** (outputs to `~/.openclaw/workspace/diagrams/`)
+- **Prompt templates** (converted slash commands to `./prompts/*.md`)  
+- **macOS browser opening** (`exec open` instead of external dependencies)
+- **Updated file paths** (OpenClaw workspace conventions)
 
-Tables are worse. Ask the agent to compare 15 requirements against a plan and you get a wall of pipes and dashes that wraps and breaks in the terminal. The data is there but it's painful to read.
+The visual generation capabilities, templates, and references are preserved from the original.
 
-This skill fixes that. Real typography, dark/light themes, interactive Mermaid diagrams with zoom and pan. No build step, no dependencies beyond a browser.
+## Installation
 
-## Install
-
-**Pi:**
+### Via ClawHub (recommended)
 ```bash
-pi install https://github.com/nicobailon/visual-explainer
+clawhub install visual-explainer-openclaw
 ```
 
-**Claude Code:**
+### Manual Installation
 ```bash
-git clone https://github.com/nicobailon/visual-explainer.git ~/.claude/skills/visual-explainer
-mkdir -p ~/.claude/commands
-cp ~/.claude/skills/visual-explainer/prompts/*.md ~/.claude/commands/
+git clone https://github.com/keylimesoda/visual-explainer-openclaw.git ~/.openclaw/skills/visual-explainer
 ```
 
-## Commands
+## Usage
 
-| Command | What it does |
-|---------|-------------|
-| `/generate-web-diagram` | Generate an HTML diagram for any topic |
-| `/generate-visual-plan` | Generate a visual implementation plan for a feature or extension |
-| `/generate-slides` | Generate a magazine-quality slide deck |
-| `/diff-review` | Visual diff review with architecture comparison and code review |
-| `/plan-review` | Compare a plan against the codebase with risk assessment |
-| `/project-recap` | Mental model snapshot for context-switching back to a project |
-| `/fact-check` | Verify accuracy of a document against actual code |
+See `SKILL.md` for full documentation. Key prompt templates:
 
-The agent also kicks in automatically when it's about to dump a complex table in the terminal (4+ rows or 3+ columns) — it renders HTML instead.
+- `./prompts/generate-web-diagram.md` — Any visual diagram
+- `./prompts/diff-review.md` — Code review with visual comparison  
+- `./prompts/generate-slides.md` — Magazine-quality slide decks
+- `./prompts/project-recap.md` — Context-switching summaries
 
-## Slide Deck Mode
+## Example Output
 
-Any command that produces a scrollable page supports `--slides` to generate a slide deck instead:
-
-```
-/diff-review --slides
-/project-recap --slides 2w
-```
-
-https://github.com/user-attachments/assets/342d3558-5fcf-4fb2-bc03-f0dd5b9e35dc
-
-## How It Works
-
-```
-SKILL.md (workflow + design principles)
-    ↓
-references/           ← agent reads before generating
-├── css-patterns.md   (layouts, animations, theming)
-├── libraries.md      (Mermaid, Chart.js, fonts)
-├── responsive-nav.md (sticky TOC for multi-section pages)
-└── slide-patterns.md (slide engine, transitions, presets)
-    ↓
-templates/            ← reference templates with different palettes
-├── architecture.html
-├── mermaid-flowchart.html
-├── data-table.html
-└── slide-deck.html
-    ↓
-~/.agent/diagrams/filename.html → opens in browser
-```
-
-The skill routes to the right approach automatically: Mermaid for flowcharts and diagrams, CSS Grid for architecture overviews, HTML tables for data, Chart.js for dashboards.
-
-## Limitations
-
-- Requires a browser to view
-- Switching OS theme requires a page refresh for Mermaid SVGs
-- Results vary by model capability
-
-## Credits
-
-Borrows ideas from [Anthropic's frontend-design skill](https://github.com/anthropics/skills) and [interface-design](https://github.com/Dammyjay93/interface-design).
+Generates self-contained HTML files with:
+- Interactive Mermaid diagrams (zoom, pan, dark/light themes)
+- Responsive CSS Grid layouts  
+- Typography optimized for technical content
+- No build dependencies (works offline)
 
 ## License
 
-MIT
+MIT (same as original)
+
+## Acknowledgments
+
+Huge thanks to [@nicobailon](https://github.com/nicobailon) for creating the original visual-explainer tool. This adaptation wouldn't exist without their excellent work on the HTML generation engine, CSS patterns, and slide deck system.
+
+If you're using Claude Code, Pi, or OpenAI Codex, use the [original tool](https://github.com/nicobailon/visual-explainer) instead — it's designed specifically for those platforms.

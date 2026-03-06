@@ -1,5 +1,82 @@
 # Changelog
 
+## [0.5.1] - 2026-03-05
+
+### Claude Code Marketplace Structure
+- Restructured repo to follow Claude Code's official plugin marketplace spec
+- Moved all skill files into `plugins/visual-explainer/` subdirectory
+- Added `.claude-plugin/marketplace.json` catalog for marketplace discovery
+- Plugin manifest now at `plugins/visual-explainer/.claude-plugin/plugin.json`
+- Install via marketplace: `/plugin marketplace add nicobailon/visual-explainer` then `/plugin install visual-explainer@visual-explainer-marketplace`
+
+### Pi Manual Install
+- Replaced `pi install` one-liner with manual installation instructions
+- Pi users now clone repo and copy skill + prompts to `~/.pi/agent/skills/` and `~/.pi/agent/prompts/`
+- Removed stale `pi` field from `package.json` (was pointing to non-existent root paths)
+
+### OpenAI Codex Install Fix
+- Fixed prompts path: `~/.codex/prompts/` (was incorrectly `~/.agents/commands/`)
+- Prompts are optional (deprecated feature) — skill works without them via `$visual-explainer`
+- With prompts installed, invoke as `/prompts:diff-review`, `/prompts:plan-review`, etc.
+
+### Breaking Changes
+- Direct Claude Code plugin install (`/plugin install https://...`) no longer works — use marketplace flow instead
+- `pi install https://github.com/nicobailon/visual-explainer` no longer works — use manual install
+
+## [0.5.0] - 2026-03-04
+
+### Class Diagram and C4 Architecture Support
+- Added `classDiagram` guidance for OOP design and domain modeling
+- Documented relationships: association, composition, aggregation, inheritance
+- Added C4 architecture support using `graph TD` + `subgraph` (not native `C4Context` which ignores themes)
+- Added `.dir-tree` CSS pattern for file structures with tree connectors
+- Added quick-reference table for choosing Mermaid diagram types
+
+### Claude Code Plugin Support
+- Added `.claude-plugin/plugin.json` manifest for Claude Code plugin installation
+- Renamed `prompts/` to `commands/` (compatible with both pi and Claude Code)
+- Claude Code: `claude /plugin install https://github.com/nicobailon/visual-explainer`
+- Note: Claude Code namespaces commands as `/visual-explainer:command-name`
+
+### OpenAI Codex Support
+- Added install instructions for OpenAI Codex to README
+- Uses `~/.agents/skills` and `~/.agents/commands` paths
+
+### Share Command
+- New `/share` prompt and `scripts/share.sh` for instant sharing of visual explainer pages
+- Uses vercel-deploy skill — no account or authentication required
+- Zero-friction: just `bash scripts/share.sh mypage.html` → live URL in seconds
+- Returns claimable deployment (can transfer to your Vercel account later)
+- JSON output for programmatic use
+
+### Bug Fixes
+- Fixed pi skill loading: scoped `pi.skills` to `./SKILL.md` instead of `./` (was trying to load README.md and CHANGELOG.md as skills)
+- Fixed Mermaid line breaks: use `<br/>` instead of `\n` in flowchart labels (renders as literal text otherwise)
+- Fixed `mermaid-flowchart.html` to match documented pattern: moved flex centering from `.mermaid-wrap .mermaid` to `.mermaid-wrap`, added `min-height: 400px`
+- Fixed `share.sh` to properly capture and display deployment errors (was silently exiting due to `set -e`)
+
+## [0.4.5] - 2026-03-04
+
+### Click-to-Expand Mermaid Diagrams
+- Clicking anywhere on a Mermaid diagram (without dragging) opens it full-size in a new browser tab
+- Added expand button (⛶) to zoom controls for discoverability
+- New `openMermaidInNewTab()` and `openDiagramFullscreen()` functions in the Mermaid JavaScript pattern
+- Click detection distinguishes quick clicks from drag-to-pan (5px movement threshold, 300ms time threshold)
+- Full-size view preserves the page's background color for visual consistency
+- Updated all templates (`mermaid-flowchart.html`, `slide-deck.html`) with new pattern
+- Updated `css-patterns.md` and `slide-patterns.md` documentation
+
+### Bug Fixes
+- Removed unused `text` variable in `openMermaidInNewTab()` function
+- Removed unused `e` parameter in mouseup handlers
+- Fixed inconsistent zoom range limits (standardized to 0.5x–5x across all files)
+- Removed dead CSS `.mermaid-wrap.is-zoomed` rule (class was never applied by JavaScript)
+- Removed dead CSS `transition: transform` on `.mermaid` (zoom property is not animatable)
+- Added missing `cursor: grab` to base `.mermaid-wrap` selector in templates
+- Added missing flex centering (`display: flex; justify-content: center; align-items: center`) to `.mermaid-wrap` in `slide-deck.html`
+- Updated `SKILL.md` to explicitly mention the click-to-expand feature and expand button so agents include it when generating pages
+- Updated all prompt templates (`diff-review.md`, `plan-review.md`, `project-recap.md`, `generate-visual-plan.md`) to specify the expand button and click-to-expand functionality for Mermaid diagrams
+
 ## [0.4.3] - 2026-03-01
 
 ### Mermaid Zoom and Positioning Fixes
@@ -10,6 +87,14 @@
 - Removed unnecessary `.mermaid-inner` wrapper — no longer needed with zoom-based approach.
 - Updated JavaScript to use `INITIAL_ZOOM` constant for consistent reset behavior.
 - Updated "Scaling Small Diagrams" section to use `zoom` instead of `transform: scale()` for consistency.
+
+## [0.4.4] - 2026-03-02
+
+### Hybrid Architecture Pattern
+- New pattern for complex architectures (15+ elements): simple Mermaid overview (5-8 nodes) + CSS Grid cards for details
+- Updated "Architecture / System Diagrams" section in SKILL.md with three-tier approach based on complexity
+- Reduced max Mermaid node count from 15-20 to 10-12 in `libraries.md`
+- Updated Mermaid scaling guidance to recommend hybrid pattern over scaling tricks for complex diagrams
 
 ## [0.4.2] - 2026-03-01
 
